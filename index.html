@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Quran Verse Lookup</title>
+  <style>
+    body { font-family: Arial; padding: 20px; }
+    input { padding: 5px; margin: 5px; }
+    button { padding: 6px 12px; }
+    #result { margin-top: 20px; padding: 10px; border: 1px solid #ccc; }
+  </style>
+</head>
+<body>
+
+<h2>Quran Verse Lookup (Offline HTML + JSON)</h2>
+
+<input id="sura" type="number" placeholder="Surah number">
+<input id="verse" type="number" placeholder="Verse number">
+<button onclick="searchVerse()">Search</button>
+
+<div id="result"></div>
+
+<script>
+let quranData = [];
+
+// Load JSON file
+fetch("quran.json")
+  .then(response => response.json())
+  .then(data => quranData = data);
+
+function searchVerse() {
+  let sura = parseInt(document.getElementById("sura").value);
+  let verse = parseInt(document.getElementById("verse").value);
+  let resultBox = document.getElementById("result");
+
+  let match = quranData.find(row => row.sura === sura && row.aya === verse);
+
+  if (match) {
+    resultBox.innerHTML = `
+      <h3>Result:</h3>
+      <p><strong>Surah:</strong> ${match.sura}</p>
+      <p><strong>Verse:</strong> ${match.aya}</p>
+      <p><strong>Translation:</strong> ${match.translation}</p>
+    `;
+  } else {
+    resultBox.innerHTML = "<p>No matching verse found.</p>";
+  }
+}
+</script>
+
+</body>
+</html>
